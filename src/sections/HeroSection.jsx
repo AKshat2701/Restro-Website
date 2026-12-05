@@ -55,7 +55,6 @@ const HeroSection = () => {
         </Animated>
 
     </section>
-
   )
 }
 
