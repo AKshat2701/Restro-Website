@@ -1,13 +1,10 @@
 import React from 'react'
-import Navbar from './components/Navbar'
-import HeroSection from './sections/HeroSection'
 
 const App = () => {
   return (
-    <>
-        <Navbar/>
-        <HeroSection/>
-    </>
+    <div>
+      <h1>APP</h1>
+    </div>
   )
 }
 
