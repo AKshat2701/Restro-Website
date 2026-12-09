@@ -1,10 +1,12 @@
 import React from 'react'
+import Navbar from './components/Navbar'
+
 
 const App = () => {
   return (
-    <div>
-      <h1>APP</h1>
-    </div>
+    <>
+        <Navbar/>
+    </>
   )
 }
 
