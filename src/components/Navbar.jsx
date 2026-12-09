@@ -30,6 +30,7 @@ const Navbar = () => {
                 Book a table
             </Link>
 
+
             <button className='md:hidden bg-zinc-800 text-white p-2 rounded-md aspect-square'>
                 <MenuIcon/>
             </button>
