@@ -16,7 +16,7 @@ const Animated = ({
     whileInView={{opacity: 1,y: 0, x: 0, scale: 1}}
     viewport={{once: true}}
     transition={{
-        delay, type: "string", stiffness: 320, damping: 70, mass: 1,
+        delay, type: "spring", stiffness: 320, damping: 70, mass: 1,
     }}
     className={className}
     {...props}

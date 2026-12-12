@@ -2,17 +2,28 @@ import React from 'react'
 import { Link } from "react-router-dom"
 import { navLinks } from "../data/data"
 import { MenuIcon, XIcon } from 'lucide-react'
-import { useState } from "react"
+import { useState , useEffect } from "react"
 
 
 const Navbar = () => {
 
 
     const [mobileOpen, setMobileOpen ] = useState(false)
+    const [scrolled, setScrolled] = useState(false)
+
+
+    useEffect(() => {
+        const handleScroll = () =>
+        {
+            setScrolled(window.scrollY > 10);
+        };
+        window.addEventListener("scroll", handleScroll)
+        return () => window.removeEventListener("scroll", handleScroll);
+    },[])
 
   return (
     <>
-        <nav className='fixed top-0 z-20 px-auto w-full transition-all duration-300 bg-transparent'>
+        <nav className={`fixed top-0 z-20 px-auto w-full transition-all duration-300 ${scrolled ? "bg-white/70 backdrop-blur-md" : "bg-transparent"}`}>
             
         <div className='flex items-center justify-between font-medium py-4 mx-auto'>
 
@@ -48,7 +59,7 @@ const Navbar = () => {
         <div className={`flex flex-col items-center justify-center p-8 fixed inset-0 bg-white/70 backdrop-blur-md z-40 transform transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
             <div className='flex flex-col items-center space-y-6 font-medium'>
                 {navLinks.map((link) => (
-                    <Link key={link.name} href={link.href} className='text-2xl text-zinc-800 hover:text-orange-500 transition'
+                    <Link key={link.name} to={link.href} className='text-2xl text-zinc-800 hover:text-orange-500 transition'
                     onClick={() => setMobileOpen(false)}
                     >
                         {link.name}
